@@ -5,9 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A2E30">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="سَمَاعْ — استمع إلى إذاعة القرآن الكريم من القاهرة، بثّ حيّ على مدار الساعة.">
+<meta name="description" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة بثًّا حيًّا على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.">
 <title>سَمَاعْ — إذاعة القرآن الكريم من القاهرة</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://samaa-radio.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سَمَاعْ">
+<meta property="og:title" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة">
+<meta property="og:description" content="بث حي على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.">
+<meta property="og:url" content="https://samaa-radio.github.io/">
+<meta property="og:image" content="https://samaa-radio.github.io/icon.png">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://samaa-radio.github.io/#site",
+      "url": "https://samaa-radio.github.io/",
+      "name": "سَمَاعْ — إذاعة القرآن الكريم من القاهرة",
+      "description": "بث حي على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.",
+      "inLanguage": "ar"
+    },
+    {
+      "@type": "ItemList",
+      "name": "تسجيلات قرآن السهرة — سماع",
+      "numberOfItems": 1,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "AudioObject",
+            "name": "الشيخ عبد الباسط عبد الصمد — ما تيسّر من سورتي هود والانفطار",
+            "description": "تسجيل فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة، الثلاثاء 29 ديسمبر 2026.",
+            "duration": "PT41M39S",
+            "contentUrl": "https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-29/samaa-quran-evening-2026-12-29-abdul-basit-hud-al-infitar.m4a",
+            "encodingFormat": "audio/mp4",
+            "uploadDate": "2026-12-29",
+            "inLanguage": "ar",
+            "byArtist": { "@type": "Person", "name": "الشيخ عبد الباسط عبد الصمد" }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   @font-face {
     font-family: 'SamaaThuluth';
@@ -303,7 +350,7 @@
   .rec-sub { font-size: 14px; color: #B7AC8E; margin-bottom: 16px; }
   .rec-list { width: 100%; display: flex; flex-direction: column; gap: 10px; }
   .rec-row {
-    display: flex; align-items: center; gap: 12px; text-align: right;
+    display: flex; align-items: center; gap: 12px; text-align: right; flex-wrap: wrap;
     background: rgba(16, 64, 63, 0.55); border: 1px solid rgba(216, 178, 90, 0.25);
     border-radius: 14px; padding: 12px 14px;
   }
@@ -315,9 +362,24 @@
   }
   .rec-meta { flex: 1; min-width: 0; }
   .rec-date { font-size: 13px; color: #CDBF9C; }
-  .rec-reciter { font-size: 18px; color: #F2E9CE; }
+  .rec-reciter { font-size: 18px; color: #F2E9CE; font-weight: normal; }
   .rec-read { font-size: 15px; color: #B7AC8E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rec-dur { flex: none; font-size: 14px; color: #CDBF9C; }
+  .rec-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .rec-plays { font-size: 12px; color: #C8A24A; white-space: nowrap; }
+  .rec-row.highlight { border-color: rgba(216,178,90,0.95); box-shadow: 0 0 0 2px rgba(216,178,90,0.35); }
+  .rec-seek { display: none; flex: 1 1 100%; align-items: center; gap: 8px; margin-top: 10px; }
+  .rec-row.playing .rec-seek { display: flex; }
+  .rec-time { flex: none; font-size: 13px; color: #CDBF9C; min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+  .rec-range { -webkit-appearance: none; appearance: none; flex: 1; min-width: 70px; height: 4px; border-radius: 2px; background: rgba(216,178,90,0.22); outline: none; cursor: pointer; }
+  .rec-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; border: none; background: radial-gradient(circle at center, #EBCD7F 0%, #C8A24A 70%); box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+  .rec-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: none; background: radial-gradient(circle at center, #EBCD7F 0%, #C8A24A 70%); box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+  .rec-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(216,178,90,0.22); }
+  .rec-skip { flex: none; background: rgba(16,64,63,0.75); border: 1px solid rgba(216,178,90,0.45); color: #F2E9CE; font-family: 'SamaaAmiri', serif; font-size: 12px; border-radius: 999px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+  .rec-noscript { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .rec-noscript li { background: rgba(16, 64, 63, 0.55); border: 1px solid rgba(216, 178, 90, 0.25); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.9; }
+  .rec-noscript a { color: #D8B25A; }
+  .bottom-row .visit-count { font-size: 12px; font-family: 'SamaaAmiri', serif; color: #B7AC8E; white-space: nowrap; }
   .rec-now { min-height: 1.5em; font-size: 14px; color: #C8A24A; margin-top: 10px; text-align: center; }
   .pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
   .pager button {
@@ -349,7 +411,17 @@
     <h1 class="rec-title">قرآن السهرة</h1>
   </div>
   <p class="rec-sub">تسجيلات فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة — من الأحدث للأقدم</p>
-  <div class="rec-list" id="recList"></div>
+  <div class="rec-list" id="recList">
+    <noscript>
+      <ul class="rec-noscript">
+        <li>
+          <a href="https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-29/samaa-quran-evening-2026-12-29-abdul-basit-hud-al-infitar.m4a">الشيخ عبد الباسط عبد الصمد — ما تيسّر من سورتي هود والانفطار</a><br>
+          <time datetime="2026-12-29">الثلاثاء، 29 ديسمبر 2026</time> — المدة 41:39 —
+          <a href="https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-29/samaa-quran-evening-2026-12-29-abdul-basit-hud-al-infitar.m4a">استمع إلى التسجيل</a>
+        </li>
+      </ul>
+    </noscript>
+  </div>
   <p class="rec-now" id="recNow"></p>
   <div class="pager">
     <button id="prevPage">السابق</button>
@@ -402,6 +474,8 @@
 <div class="bottom-row">
   <a class="contact" href="mailto:sis.support.eg@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%85%D8%A7%D8%B9">للتواصل والدعم</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
+  <span class="visit-count">الزيارات: <span id="visitCount">…</span></span>
+  <span class="sep" aria-hidden="true">&mdash;</span>
   <button class="privacy-link" id="privacyBtn">الخصوصية</button>
 </div>
 
@@ -409,7 +483,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <h2 id="privacyTitle">الخصوصية وإحصائيات الاستماع</h2>
     <div class="body">
-      <p>هذه الصفحة تشغّل بث إذاعة القرآن الكريم من القاهرة مباشرةً في متصفحك، ولا تجمع ولا ترسل أي بيانات عنك. تستضيف الصفحةَ خدمة Cloudflare، التي تعالج عنوان الشبكة وبيانات الاتصال اللازمة لتقديم الخدمة وفق سياستها.</p>
+      <p>هذه الصفحة تشغّل بث إذاعة القرآن الكريم من القاهرة مباشرةً في متصفحك، ولا تجمع اسمك أو رقمك. وتحسب الصفحة عدد زياراتها (مرة واحدة لكل جهاز) وعدد مرات تشغيل كل تسجيل بعدّاد خارجي مجهول، دون إرسال أي بيانات تعريفية من الصفحة. تستضيف الصفحةَ خدمة Cloudflare، التي تعالج عنوان الشبكة وبيانات الاتصال اللازمة لتقديم الخدمة وفق سياستها.</p>
       <p style="margin-top:12px">تطبيق سماع على أندرويد (نسخة تجريبية) يوفّر إحصائيات استماع اختيارية: لو وافقتَ داخل التطبيق، يرسل سماع معرّف جلسة عشوائيًا مؤقتًا ونبضات أثناء تشغيل البث لتقدير عدد الأجهزة المستمعة الآن. لا يُرسَل اسمك أو رقمك أو موقعك الدقيق أو الصوت، ولا يُنشأ سجل استماع شخصي. تُحذف بيانات الجلسة من قاعدة العدّاد النشطة خلال ٢٤ ساعة، ويمكنك الرفض أو الإيقاف في أي وقت دون التأثير على الاستماع. الأعداد تقريبية.</p>
     </div>
     <div class="actions">
@@ -547,9 +621,13 @@
     }
   });
 
-  // أحدث تسجيل أول سطر. كل تسجيل جديد يُضاف هنا من فوق.
+  // أحدث تسجيل أول سطر. كل تسجيل جديد يُضاف هنا من فوق، مع تحديث بيانات JSON-LD في الـ<head>
+  // وقائمة <noscript> وlastmod في sitemap.xml بنفس التاريخ والقارئ والمدة والرابط.
+  // عدّاد مرات التشغيل لكل تسجيل يُشتق تلقائيًا من حقل id (play-<id>).
   var RECORDINGS = [
     {
+      id: 'quran-evening-2026-12-29',
+      dateISO: '2026-12-29',
       dateLabel: 'الثلاثاء، 29 ديسمبر 2026',
       reciter: 'الشيخ عبد الباسط عبد الصمد',
       read: 'ما تيسّر من سورتي هود والانفطار',
@@ -569,6 +647,48 @@
   var nextBtn = document.getElementById('nextPage');
   var recPlayer = document.getElementById('recPlayer');
 
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), ss = sec % 60;
+    return arDigits(m + ':' + (ss < 10 ? '0' : '') + ss);
+  }
+  function recId(r, idx) { return (r && r.id) || ('rec-' + idx); }
+  function fmtCount(n) {
+    try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return arDigits(String(n)); }
+  }
+  // عدّادات Abacus: زيارات الصفحة (site-visits) ومرات تشغيل كل تسجيل (play-<id>)
+  var COUNT_NS = 'samaa-radio-github-io';
+  var COUNT_KEY = 'site-visits';
+  var playCounts = {};
+  var countedCurrentPlay = false;
+  function playKey(r, idx) { return 'play-' + recId(r, idx); }
+  function fetchCount(up, key) {
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    var url = 'https://abacus.jasoncameron.dev/' + (up ? 'hit' : 'info') + '/' + COUNT_NS + '/' + encodeURIComponent(key);
+    return fetch(url).then(function (resp) { return resp.json(); }).then(function (data) {
+      return (data && typeof data.value === 'number' && data.value >= 0) ? data.value : null;
+    }).catch(function () { return null; });
+  }
+  function paintPlayCount(idx) {
+    var el = document.getElementById(recId(RECORDINGS[idx], idx));
+    if (!el) return;
+    var num = el.querySelector('.rec-plays-num');
+    var wrap = el.querySelector('.rec-plays');
+    var label = fmtCount(playCounts[idx] || 0);
+    if (num) num.textContent = label;
+    if (wrap) wrap.setAttribute('aria-label', 'عدد مرات التشغيل: ' + label);
+  }
+  function loadPlayCounts() {
+    RECORDINGS.forEach(function (r, idx) {
+      if (playCounts[idx] != null) return;
+      fetchCount(false, playKey(r, idx)).then(function (n) {
+        playCounts[idx] = (n == null ? 0 : n);
+        paintPlayCount(idx);
+      });
+    });
+  }
+
   function totalPages() { return Math.max(1, Math.ceil(RECORDINGS.length / PAGE_SIZE)); }
 
   function renderRecs() {
@@ -580,8 +700,9 @@
     recList.innerHTML = '';
     slice.forEach(function (r, i) {
       var idx = start + i;
-      var row = document.createElement('div');
+      var row = document.createElement('article');
       row.className = 'rec-row' + (idx === playingIdx ? ' playing' : '');
+      row.id = recId(r, idx);
       var btn = document.createElement('button');
       btn.className = 'rec-play';
       btn.textContent = (idx === playingIdx && !recPlayer.paused) ? '❚❚' : '▶';
@@ -589,17 +710,40 @@
       btn.addEventListener('click', function () { toggleRec(idx); });
       var meta = document.createElement('div');
       meta.className = 'rec-meta';
-      var d = document.createElement('div'); d.className = 'rec-date'; d.textContent = r.dateLabel;
-      var n = document.createElement('div'); n.className = 'rec-reciter'; n.textContent = r.reciter;
-      var rd = document.createElement('div'); rd.className = 'rec-read'; rd.textContent = r.read;
+      var d = document.createElement('time'); d.className = 'rec-date'; d.textContent = r.dateLabel;
+      if (r.dateISO) d.setAttribute('datetime', r.dateISO);
+      var n = document.createElement('h2'); n.className = 'rec-reciter'; n.textContent = r.reciter;
+      var rd = document.createElement('p'); rd.className = 'rec-read'; rd.textContent = r.read;
       meta.appendChild(d); meta.appendChild(n); meta.appendChild(rd);
+      var side = document.createElement('div'); side.className = 'rec-side';
       var dur = document.createElement('div'); dur.className = 'rec-dur'; dur.textContent = arDigits(r.duration);
-      row.appendChild(btn); row.appendChild(meta); row.appendChild(dur);
+      var plays = document.createElement('span'); plays.className = 'rec-plays';
+      plays.setAttribute('aria-label', 'عدد مرات التشغيل');
+      plays.title = 'مرات التشغيل';
+      var playsIcon = document.createElement('span'); playsIcon.setAttribute('aria-hidden', 'true'); playsIcon.textContent = '▶ ';
+      var playsNum = document.createElement('span'); playsNum.className = 'rec-plays-num';
+      playsNum.textContent = (playCounts[idx] != null) ? fmtCount(playCounts[idx]) : '…';
+      plays.appendChild(playsIcon); plays.appendChild(playsNum);
+      side.appendChild(dur); side.appendChild(plays);
+      row.appendChild(btn); row.appendChild(meta); row.appendChild(side);
+      var seek = document.createElement('div'); seek.className = 'rec-seek';
+      var skipBack = document.createElement('button'); skipBack.type = 'button'; skipBack.className = 'rec-skip';
+      skipBack.setAttribute('data-skip', '-10'); skipBack.setAttribute('aria-label', 'تأخير التسجيل ١٠ ثوانٍ'); skipBack.textContent = '−١٠ ثوانٍ';
+      var cur = document.createElement('span'); cur.className = 'rec-time rec-cur'; cur.textContent = arDigits('0:00');
+      var range = document.createElement('input'); range.type = 'range'; range.className = 'rec-range';
+      range.min = '0'; range.max = '1000'; range.value = '0'; range.setAttribute('aria-label', 'تقديم وتأخير التسجيل');
+      var durT = document.createElement('span'); durT.className = 'rec-time rec-durtime'; durT.textContent = arDigits(r.duration);
+      var skipFwd = document.createElement('button'); skipFwd.type = 'button'; skipFwd.className = 'rec-skip';
+      skipFwd.setAttribute('data-skip', '10'); skipFwd.setAttribute('aria-label', 'تقديم التسجيل ١٠ ثوانٍ'); skipFwd.textContent = '+١٠ ثوانٍ';
+      seek.appendChild(skipBack); seek.appendChild(cur); seek.appendChild(range); seek.appendChild(durT); seek.appendChild(skipFwd);
+      row.appendChild(seek);
       recList.appendChild(row);
     });
     pageInfo.textContent = 'صفحة ' + arDigits(recPage + 1) + ' من ' + arDigits(pages);
     prevBtn.disabled = recPage <= 0;
     nextBtn.disabled = recPage >= pages - 1;
+    loadPlayCounts();
+    updateSeek();
   }
 
   function toggleRec(idx) {
@@ -612,6 +756,7 @@
       playingIdx = idx;
       recPlayer.src = r.url;
     }
+    countedCurrentPlay = false;
     // إيقاف البث المباشر حتى لا يتداخل الصوتان
     if (wantPlay) { wantPlay = false; audio.pause(); setState('بثّ حيّ على مدار الساعة', false); }
     var pr = recPlayer.play();
@@ -619,10 +764,67 @@
       recNow.textContent = 'تعذّر تشغيل التسجيل — تحقّق من الإنترنت وحاول مجددًا';
     });
   }
+  var scrubbing = false;
+  function paintRange(range, pct) {
+    range.style.background = 'linear-gradient(to left, #D8B25A ' + pct + '%, rgba(216,178,90,0.22) ' + pct + '%)';
+  }
+  function updateSeek() {
+    var row = recList.querySelector('.rec-row.playing');
+    if (!row || playingIdx < 0) return;
+    var range = row.querySelector('.rec-range');
+    var curEl = row.querySelector('.rec-cur');
+    var durEl = row.querySelector('.rec-durtime');
+    if (!range) return;
+    var dur = recPlayer.duration;
+    if (isFinite(dur) && dur > 0) {
+      if (durEl) durEl.textContent = fmtTime(dur);
+      if (!scrubbing) {
+        var pos = recPlayer.currentTime || 0;
+        range.value = String(Math.round((pos / dur) * 1000));
+        paintRange(range, (pos / dur) * 100);
+        if (curEl) curEl.textContent = fmtTime(pos);
+      }
+    }
+  }
+  recPlayer.addEventListener('timeupdate', updateSeek);
+  recPlayer.addEventListener('loadedmetadata', updateSeek);
+  recList.addEventListener('input', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('rec-range')) return;
+    scrubbing = true;
+    var pct = (parseInt(e.target.value, 10) || 0) / 10;
+    paintRange(e.target, pct);
+    var row = e.target.closest ? e.target.closest('.rec-row') : null;
+    var curEl = row ? row.querySelector('.rec-cur') : null;
+    if (curEl && isFinite(recPlayer.duration)) curEl.textContent = fmtTime((pct / 100) * recPlayer.duration);
+  });
+  recList.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('rec-range')) return;
+    scrubbing = false;
+    if (isFinite(recPlayer.duration) && recPlayer.duration > 0) {
+      recPlayer.currentTime = ((parseInt(e.target.value, 10) || 0) / 1000) * recPlayer.duration;
+    }
+    updateSeek();
+  });
+  recList.addEventListener('click', function (e) {
+    var b = (e.target.closest ? e.target.closest('.rec-skip') : null);
+    if (!b) return;
+    var delta = parseInt(b.getAttribute('data-skip'), 10) || 0;
+    if (isFinite(recPlayer.duration) && recPlayer.duration > 0) {
+      recPlayer.currentTime = Math.min(Math.max(0, (recPlayer.currentTime || 0) + delta), recPlayer.duration);
+    }
+    updateSeek();
+  });
   recPlayer.addEventListener('playing', function () {
     var r = RECORDINGS[playingIdx];
     recNow.textContent = r ? ('يُشغَّل الآن: ' + r.reciter + ' — ' + r.read) : '';
     renderRecs();
+    if (r && !countedCurrentPlay) {
+      countedCurrentPlay = true;
+      var idx = playingIdx;
+      fetchCount(true, playKey(r, idx)).then(function (n) {
+        if (n != null) { playCounts[idx] = n; paintPlayCount(idx); }
+      });
+    }
   });
   recPlayer.addEventListener('pause', function () { recNow.textContent = ''; renderRecs(); });
   recPlayer.addEventListener('ended', function () { playingIdx = -1; recNow.textContent = ''; renderRecs(); });
@@ -636,26 +838,67 @@
     homeScreen.style.display = 'none';
     recScreen.classList.add('show');
     renderRecs();
-    if (location.hash !== '#recordings') history.pushState(null, '', '#recordings');
-    window.scrollTo(0, 0);
+    if (location.hash.indexOf('#rec-') === 0) {
+      highlightFromHash();
+    } else {
+      if (location.hash !== '#recordings') history.pushState(null, '', '#recordings');
+      window.scrollTo(0, 0);
+    }
+  }
+  function highlightFromHash() {
+    var id = (location.hash || '').slice(1);
+    var idx = -1;
+    for (var i = 0; i < RECORDINGS.length; i++) {
+      if (recId(RECORDINGS[i], i) === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    recPage = Math.floor(idx / PAGE_SIZE);
+    renderRecs();
+    var el = document.getElementById(id);
+    if (el) {
+      el.classList.add('highlight');
+      el.scrollIntoView({ block: 'center' });
+    }
   }
   function showHome() {
     recScreen.classList.remove('show');
     homeScreen.style.display = '';
-    if (location.hash === '#recordings') history.pushState(null, '', location.pathname + location.search);
+    if (location.hash.indexOf('#rec') === 0) history.pushState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
   }
   document.getElementById('quranEveningBtn').addEventListener('click', showRecs);
   document.getElementById('backBtn').addEventListener('click', showHome);
   window.addEventListener('popstate', function () {
-    if (location.hash === '#recordings') showRecs(); else showHome();
+    if (location.hash.indexOf('#rec') === 0) showRecs(); else showHome();
   });
-  if (location.hash === '#recordings') showRecs();
+  if (location.hash.indexOf('#rec') === 0) showRecs();
 
   // عند تشغيل البث المباشر يُوقَف تسجيل بقي شغالًا
   playBtn.addEventListener('click', function () {
     if (wantPlay && !recPlayer.paused) recPlayer.pause();
   });
+
+  // ---- عدّاد زيارات الصفحة (مرة واحدة لكل جهاز) ----
+  var visitCountEl = document.getElementById('visitCount');
+  function showVisitCount(n) {
+    if (visitCountEl && n != null) visitCountEl.textContent = fmtCount(n);
+  }
+  (function initVisitCounter() {
+    var counted = false;
+    try { counted = window.localStorage.getItem('samaa_visit_counted_v1') === '1'; } catch (e) {}
+    if (counted) {
+      fetchCount(false, COUNT_KEY).then(showVisitCount);
+    } else {
+      fetchCount(true, COUNT_KEY).then(function (n) {
+        if (n != null) {
+          showVisitCount(n);
+          try { window.localStorage.setItem('samaa_visit_counted_v1', '1'); } catch (e) {}
+        } else {
+          fetchCount(false, COUNT_KEY).then(showVisitCount);
+        }
+      });
+    }
+  })();
 
   // ---- Privacy modal ----
   var privacyModal = document.getElementById('privacyModal');
