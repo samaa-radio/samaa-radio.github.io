@@ -258,12 +258,108 @@
     padding: 8px 16px;
     cursor: pointer;
   }
+
+  /* ---- Menu (⋮ top-right) ---- */
+  .menu-btn {
+    position: fixed; top: 14px; right: 14px; z-index: 20;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(16, 64, 63, 0.75); border: 1px solid rgba(216, 178, 90, 0.45);
+    color: #F2E9CE; font-size: 22px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .menu-btn:hover { background: rgba(16, 64, 63, 0.95); }
+  .main-menu {
+    position: fixed; top: 64px; right: 14px; z-index: 20; min-width: 168px;
+    background: #0E3638; border: 1px solid rgba(216, 178, 90, 0.45); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5); padding: 6px; display: none;
+  }
+  .main-menu.open { display: block; }
+  .main-menu .has-sub { position: relative; }
+  .main-menu .menu-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; text-align: right; background: none; border: none; cursor: pointer;
+    color: #F2E9CE; font-family: 'SamaaAmiri', serif; font-size: 17px;
+    padding: 10px 12px; border-radius: 8px;
+  }
+  .main-menu .menu-item:hover, .main-menu .has-sub.open > .menu-item { background: rgba(216, 178, 90, 0.14); }
+  .main-menu .chev { font-size: 13px; color: #C8A24A; }
+  .submenu {
+    position: absolute; top: 0; inset-inline-end: 100%; margin-inline-end: 6px;
+    min-width: 168px; background: #0E3638; border: 1px solid rgba(216, 178, 90, 0.45);
+    border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); padding: 6px; display: none;
+  }
+  .has-sub:hover .submenu, .has-sub.open .submenu { display: block; }
+  .submenu .menu-item { justify-content: flex-start; }
+  /* ---- Recordings view ---- */
+  .rec-screen { display: none; }
+  .rec-screen.show { display: flex; }
+  .rec-head { width: 100%; display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .back-btn {
+    background: rgba(16, 64, 63, 0.75); border: 1px solid rgba(216, 178, 90, 0.45);
+    color: #F2E9CE; border-radius: 50%; width: 40px; height: 40px; font-size: 19px;
+    cursor: pointer; flex: none; display: flex; align-items: center; justify-content: center;
+  }
+  .rec-title { font-size: 30px; color: #F2E9CE; font-weight: normal; }
+  .rec-sub { font-size: 14px; color: #B7AC8E; margin-bottom: 16px; }
+  .rec-list { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .rec-row {
+    display: flex; align-items: center; gap: 12px; text-align: right;
+    background: rgba(16, 64, 63, 0.55); border: 1px solid rgba(216, 178, 90, 0.25);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .rec-row.playing { border-color: rgba(216, 178, 90, 0.8); }
+  .rec-play {
+    flex: none; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+    background: radial-gradient(circle at center, #EBCD7F 0%, #C8A24A 60%, #A9853B 100%);
+    color: #0A2E30; font-size: 17px; display: flex; align-items: center; justify-content: center;
+  }
+  .rec-meta { flex: 1; min-width: 0; }
+  .rec-date { font-size: 13px; color: #CDBF9C; }
+  .rec-reciter { font-size: 18px; color: #F2E9CE; }
+  .rec-read { font-size: 15px; color: #B7AC8E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rec-dur { flex: none; font-size: 14px; color: #CDBF9C; }
+  .rec-now { min-height: 1.5em; font-size: 14px; color: #C8A24A; margin-top: 10px; text-align: center; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+  .pager button {
+    background: rgba(16, 64, 63, 0.75); border: 1px solid rgba(216, 178, 90, 0.45);
+    color: #F2E9CE; font-family: 'SamaaAmiri', serif; font-size: 15px;
+    border-radius: 999px; padding: 7px 18px; cursor: pointer;
+  }
+  .pager button:disabled { opacity: 0.35; cursor: default; }
+  .pager .page-info { font-size: 14px; color: #B7AC8E; }
 </style>
 </head>
 <body>
 <div class="pattern"></div>
 
-<main class="screen">
+
+<button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-haspopup="menu">⋮</button>
+<nav class="main-menu" id="mainMenu" aria-label="القائمة الرئيسية">
+  <div class="has-sub" id="recTab">
+    <button class="menu-item" id="recTabBtn" aria-haspopup="menu">التسجيلات <span class="chev" aria-hidden="true">‹</span></button>
+    <div class="submenu" role="menu">
+      <button class="menu-item" id="quranEveningBtn" role="menuitem">قرآن السهرة</button>
+    </div>
+  </div>
+</nav>
+
+<main class="screen rec-screen" id="recScreen">
+  <div class="rec-head">
+    <button class="back-btn" id="backBtn" aria-label="رجوع">→</button>
+    <h1 class="rec-title">قرآن السهرة</h1>
+  </div>
+  <p class="rec-sub">تسجيلات فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة — من الأحدث للأقدم</p>
+  <div class="rec-list" id="recList"></div>
+  <p class="rec-now" id="recNow"></p>
+  <div class="pager">
+    <button id="prevPage">السابق</button>
+    <span class="page-info" id="pageInfo"></span>
+    <button id="nextPage">التالي</button>
+  </div>
+</main>
+<audio id="recPlayer" preload="none"></audio>
+
+<main class="screen" id="homeScreen">
   <svg class="star" viewBox="0 0 26 26" aria-hidden="true">
     <path d="M7,7 h12 v12 h-12 Z" stroke="#C8A24A" stroke-width="1.4" fill="none"/>
     <path d="M13,4.5 L21.5,13 L13,21.5 L4.5,13 Z" stroke="#C8A24A" stroke-width="1.4" fill="none"/>
@@ -428,6 +524,137 @@
   audio.addEventListener('waiting', function () { if (wantPlay) setState('جارٍ الاتصال بالبث…', false); });
   audio.addEventListener('error', function () {
     if (wantPlay) { wantPlay = false; setState('تعذّر الاتصال بالبث — تحقّق من الإنترنت وحاول مجددًا', false); }
+  });
+
+
+  // ---- Menu + recordings ----
+  var menuBtn = document.getElementById('menuBtn');
+  var mainMenu = document.getElementById('mainMenu');
+  var recTab = document.getElementById('recTab');
+  menuBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    mainMenu.classList.toggle('open');
+    if (!mainMenu.classList.contains('open')) recTab.classList.remove('open');
+  });
+  document.getElementById('recTabBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    recTab.classList.toggle('open');
+  });
+  document.addEventListener('click', function (e) {
+    if (!mainMenu.contains(e.target) && e.target !== menuBtn) {
+      mainMenu.classList.remove('open');
+      recTab.classList.remove('open');
+    }
+  });
+
+  // أحدث تسجيل أول سطر. كل تسجيل جديد يُضاف هنا من فوق.
+  var RECORDINGS = [
+    {
+      dateLabel: 'الثلاثاء، 29 ديسمبر 2026',
+      reciter: 'الشيخ عبد الباسط عبد الصمد',
+      read: 'ما تيسّر من سورتي هود والانفطار',
+      duration: '41:39',
+      url: 'https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-29/samaa-quran-evening-2026-12-29-abdul-basit-hud-al-infitar.m4a'
+    }
+  ];
+  var PAGE_SIZE = 10;
+  var recPage = 0;
+  var playingIdx = -1;
+  var homeScreen = document.getElementById('homeScreen');
+  var recScreen = document.getElementById('recScreen');
+  var recList = document.getElementById('recList');
+  var recNow = document.getElementById('recNow');
+  var pageInfo = document.getElementById('pageInfo');
+  var prevBtn = document.getElementById('prevPage');
+  var nextBtn = document.getElementById('nextPage');
+  var recPlayer = document.getElementById('recPlayer');
+
+  function totalPages() { return Math.max(1, Math.ceil(RECORDINGS.length / PAGE_SIZE)); }
+
+  function renderRecs() {
+    var pages = totalPages();
+    if (recPage > pages - 1) recPage = pages - 1;
+    if (recPage < 0) recPage = 0;
+    var start = recPage * PAGE_SIZE;
+    var slice = RECORDINGS.slice(start, start + PAGE_SIZE);
+    recList.innerHTML = '';
+    slice.forEach(function (r, i) {
+      var idx = start + i;
+      var row = document.createElement('div');
+      row.className = 'rec-row' + (idx === playingIdx ? ' playing' : '');
+      var btn = document.createElement('button');
+      btn.className = 'rec-play';
+      btn.textContent = (idx === playingIdx && !recPlayer.paused) ? '❚❚' : '▶';
+      btn.setAttribute('aria-label', 'تشغيل تسجيل ' + r.reciter);
+      btn.addEventListener('click', function () { toggleRec(idx); });
+      var meta = document.createElement('div');
+      meta.className = 'rec-meta';
+      var d = document.createElement('div'); d.className = 'rec-date'; d.textContent = r.dateLabel;
+      var n = document.createElement('div'); n.className = 'rec-reciter'; n.textContent = r.reciter;
+      var rd = document.createElement('div'); rd.className = 'rec-read'; rd.textContent = r.read;
+      meta.appendChild(d); meta.appendChild(n); meta.appendChild(rd);
+      var dur = document.createElement('div'); dur.className = 'rec-dur'; dur.textContent = arDigits(r.duration);
+      row.appendChild(btn); row.appendChild(meta); row.appendChild(dur);
+      recList.appendChild(row);
+    });
+    pageInfo.textContent = 'صفحة ' + arDigits(recPage + 1) + ' من ' + arDigits(pages);
+    prevBtn.disabled = recPage <= 0;
+    nextBtn.disabled = recPage >= pages - 1;
+  }
+
+  function toggleRec(idx) {
+    var r = RECORDINGS[idx];
+    if (playingIdx === idx && !recPlayer.paused) {
+      recPlayer.pause();
+      return;
+    }
+    if (playingIdx !== idx) {
+      playingIdx = idx;
+      recPlayer.src = r.url;
+    }
+    // إيقاف البث المباشر حتى لا يتداخل الصوتان
+    if (wantPlay) { wantPlay = false; audio.pause(); setState('بثّ حيّ على مدار الساعة', false); }
+    var pr = recPlayer.play();
+    if (pr && pr.catch) pr.catch(function () {
+      recNow.textContent = 'تعذّر تشغيل التسجيل — تحقّق من الإنترنت وحاول مجددًا';
+    });
+  }
+  recPlayer.addEventListener('playing', function () {
+    var r = RECORDINGS[playingIdx];
+    recNow.textContent = r ? ('يُشغَّل الآن: ' + r.reciter + ' — ' + r.read) : '';
+    renderRecs();
+  });
+  recPlayer.addEventListener('pause', function () { renderRecs(); });
+  recPlayer.addEventListener('ended', function () { playingIdx = -1; recNow.textContent = ''; renderRecs(); });
+
+  prevBtn.addEventListener('click', function () { recPage--; renderRecs(); window.scrollTo(0, 0); });
+  nextBtn.addEventListener('click', function () { recPage++; renderRecs(); window.scrollTo(0, 0); });
+
+  function showRecs() {
+    mainMenu.classList.remove('open');
+    recTab.classList.remove('open');
+    homeScreen.style.display = 'none';
+    recScreen.classList.add('show');
+    renderRecs();
+    if (location.hash !== '#recordings') history.pushState(null, '', '#recordings');
+    window.scrollTo(0, 0);
+  }
+  function showHome() {
+    recScreen.classList.remove('show');
+    homeScreen.style.display = '';
+    if (location.hash === '#recordings') history.pushState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('quranEveningBtn').addEventListener('click', showRecs);
+  document.getElementById('backBtn').addEventListener('click', showHome);
+  window.addEventListener('popstate', function () {
+    if (location.hash === '#recordings') showRecs(); else showHome();
+  });
+  if (location.hash === '#recordings') showRecs();
+
+  // عند تشغيل البث المباشر يُوقَف تسجيل بقي شغالًا
+  playBtn.addEventListener('click', function () {
+    if (wantPlay && !recPlayer.paused) recPlayer.pause();
   });
 
   // ---- Privacy modal ----
