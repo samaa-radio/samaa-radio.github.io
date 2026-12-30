@@ -624,7 +624,7 @@
     recNow.textContent = r ? ('يُشغَّل الآن: ' + r.reciter + ' — ' + r.read) : '';
     renderRecs();
   });
-  recPlayer.addEventListener('pause', function () { renderRecs(); });
+  recPlayer.addEventListener('pause', function () { recNow.textContent = ''; renderRecs(); });
   recPlayer.addEventListener('ended', function () { playingIdx = -1; recNow.textContent = ''; renderRecs(); });
 
   prevBtn.addEventListener('click', function () { recPage--; renderRecs(); window.scrollTo(0, 0); });
