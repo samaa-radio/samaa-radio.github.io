@@ -236,33 +236,42 @@
   }
   .bottom-row {
     position: fixed;
-    bottom: 6px;
-    background: transparent;
-    left: 50%;
-    transform: translateX(-50%);
+    inset-inline: 0;
+    bottom: 0;
+    min-height: 36px;
+    padding: 6px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: rgba(6, 30, 33, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(216, 178, 90, 0.18);
+    transform: translateZ(0);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     z-index: 4;
     white-space: nowrap;
-    max-width: calc(100vw - 16px);
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
+    overflow: visible;
   }
   .bottom-row a.contact,
   .bottom-row button.privacy-link {
     font-size: 12px;
+    line-height: 1.5;
     font-family: 'SamaaAmiri', serif;
     color: #B7AC8E;
     text-decoration: none;
     background: none;
     border: none;
-    padding: 2px 0;
+    padding: 2px 2px;
     cursor: pointer;
+    white-space: nowrap;
+    flex: none;
+    overflow: visible;
   }
   .bottom-row a.contact:hover,
   .bottom-row button.privacy-link:hover { text-decoration: underline; }
-  .bottom-row .sep { color: #8FA39B; font-size: 12px; }
+  .bottom-row .sep { color: #8FA39B; font-size: 12px; line-height: 1.5; flex: none; }
   .modal-backdrop {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.55);
@@ -384,7 +393,7 @@
   .rec-noscript { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 10px; }
   .rec-noscript li { background: rgba(16, 64, 63, 0.55); border: 1px solid rgba(216, 178, 90, 0.25); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.9; }
   .rec-noscript a { color: #D8B25A; }
-  .bottom-row .visit-count { font-size: 12px; font-family: 'SamaaAmiri', serif; color: #B7AC8E; white-space: nowrap; }
+  .bottom-row .visit-count { font-size: 12px; line-height: 1.5; font-family: 'SamaaAmiri', serif; color: #B7AC8E; white-space: nowrap; flex: none; }
   .rec-now { min-height: 1.5em; font-size: 14px; color: #C8A24A; margin-top: 10px; text-align: center; }
   .pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
   .pager button {
@@ -413,6 +422,10 @@
     .rec-time { min-width: 32px; font-size: 12px; }
     .rec-range { min-width: 0; }
     .modal { max-width: 100%; }
+    .bottom-row { gap: 6px; padding-inline: 8px; min-height: 34px; }
+    .bottom-row a.contact, .bottom-row button.privacy-link,
+    .bottom-row .visit-count { font-size: 11.5px; }
+    .bottom-row .sep { font-size: 11.5px; }
   }
   @media (max-width: 380px) {
     .screen { padding-inline: 14px; }
@@ -421,6 +434,10 @@
     .rec-skip { font-size: 10.5px; padding: 3px 6px; }
     .rec-time { min-width: 30px; font-size: 11.5px; }
     .pager button { padding: 7px 14px; }
+    .bottom-row { gap: 5px; padding-inline: 6px; min-height: 32px; }
+    .bottom-row a.contact, .bottom-row button.privacy-link,
+    .bottom-row .visit-count { font-size: 11px; }
+    .bottom-row .sep { font-size: 11px; }
   }
 </style>
 </head>
