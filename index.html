@@ -838,12 +838,21 @@
     homeScreen.style.display = 'none';
     recScreen.classList.add('show');
     renderRecs();
-    if (location.hash.indexOf('#rec-') === 0) {
+    var h = location.hash || '';
+    if (h !== '#recordings' && isRecLink()) {
       highlightFromHash();
     } else {
-      if (location.hash !== '#recordings') history.pushState(null, '', '#recordings');
+      if (h !== '#recordings') history.pushState(null, '', '#recordings');
       window.scrollTo(0, 0);
     }
+  }
+  function isRecLink() {
+    var h = location.hash || '';
+    if (h === '#recordings') return true;
+    for (var i = 0; i < RECORDINGS.length; i++) {
+      if (h === '#' + recId(RECORDINGS[i], i)) return true;
+    }
+    return false;
   }
   function highlightFromHash() {
     var id = (location.hash || '').slice(1);
@@ -863,15 +872,15 @@
   function showHome() {
     recScreen.classList.remove('show');
     homeScreen.style.display = '';
-    if (location.hash.indexOf('#rec') === 0) history.pushState(null, '', location.pathname + location.search);
+    if (isRecLink()) history.pushState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
   }
   document.getElementById('quranEveningBtn').addEventListener('click', showRecs);
   document.getElementById('backBtn').addEventListener('click', showHome);
   window.addEventListener('popstate', function () {
-    if (location.hash.indexOf('#rec') === 0) showRecs(); else showHome();
+    if (isRecLink()) showRecs(); else showHome();
   });
-  if (location.hash.indexOf('#rec') === 0) showRecs();
+  if (isRecLink()) showRecs();
 
   // عند تشغيل البث المباشر يُوقَف تسجيل بقي شغالًا
   playBtn.addEventListener('click', function () {
