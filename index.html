@@ -8,6 +8,7 @@
 <meta name="description" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة بثًّا حيًّا على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.">
 <title>سَمَاعْ — إذاعة القرآن الكريم من القاهرة</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="canonical" href="https://samaa-radio.github.io/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -15,9 +16,16 @@
 <meta property="og:title" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة">
 <meta property="og:description" content="بث حي على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.">
 <meta property="og:url" content="https://samaa-radio.github.io/">
-<meta property="og:image" content="https://samaa-radio.github.io/icon.png">
+<meta property="og:image" content="https://samaa-radio.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة">
 <meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سَمَاعْ — إذاعة القرآن الكريم من القاهرة">
+<meta name="twitter:description" content="بث حي على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.">
+<meta name="twitter:image" content="https://samaa-radio.github.io/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,12 +36,12 @@
       "url": "https://samaa-radio.github.io/",
       "name": "سَمَاعْ — إذاعة القرآن الكريم من القاهرة",
       "description": "بث حي على مدار الساعة، وتسجيلات فقرة قرآن السهرة للاستماع في أي وقت.",
-      "inLanguage": "ar"
+      "inLanguage": "ar-EG"
     },
     {
       "@type": "ItemList",
       "name": "تسجيلات قرآن السهرة — سماع",
-      "numberOfItems": 1,
+      "numberOfItems": 2,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -41,12 +49,13 @@
           "item": {
             "@type": "AudioObject",
             "name": "الشيخ محمود خليل الحصري — من سورة إبراهيم",
+            "url": "https://samaa-radio.github.io/recordings/quran-evening-2026-12-31.html",
             "description": "تسجيل فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة، الخميس 31 ديسمبر 2026.",
             "duration": "PT42M39S",
             "contentUrl": "https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-31/samaa-quran-evening-2026-12-31-al-hussary-ibrahim.m4a",
             "encodingFormat": "audio/mp4",
             "uploadDate": "2026-12-31",
-            "inLanguage": "ar",
+            "inLanguage": "ar-EG",
             "byArtist": { "@type": "Person", "name": "الشيخ محمود خليل الحصري" }
           }
         },
@@ -56,12 +65,13 @@
           "item": {
             "@type": "AudioObject",
             "name": "الشيخ عبد الباسط عبد الصمد — ما تيسّر من سورتي هود والانفطار",
+            "url": "https://samaa-radio.github.io/recordings/quran-evening-2026-12-29.html",
             "description": "تسجيل فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة، الثلاثاء 29 ديسمبر 2026.",
             "duration": "PT41M39S",
             "contentUrl": "https://github.com/sis-labs-eg/samaa-app/releases/download/quran-evening-2026-12-29/samaa-quran-evening-2026-12-29-abdul-basit-hud-al-infitar.m4a",
             "encodingFormat": "audio/mp4",
             "uploadDate": "2026-12-29",
-            "inLanguage": "ar",
+            "inLanguage": "ar-EG",
             "byArtist": { "@type": "Person", "name": "الشيخ عبد الباسط عبد الصمد" }
           }
         }
@@ -452,6 +462,11 @@
     .bottom-row .visit-count { font-size: 11px; }
     .bottom-row .sep { font-size: 11px; }
   }
+  .seo-content { max-width:480px; margin:0 auto; padding:8px 32px 96px; }
+  .seo-content h2 { font-size:22px; font-weight:normal; color:#F2E9CE; margin:26px 0 8px; text-align:center; }
+  .seo-content p, .seo-content li { font-size:16px; line-height:1.9; color:#CDBF9C; text-align:center; }
+  .seo-content ul { list-style:none; margin-top:6px; }
+  .seo-content a { color:#D8B25A; }
 </style>
 </head>
 <body>
@@ -468,10 +483,10 @@
   </div>
 </nav>
 
-<main class="screen rec-screen" id="recScreen">
+<div class="screen rec-screen" id="recScreen">
   <div class="rec-head">
     <button class="back-btn" id="backBtn" aria-label="رجوع">→</button>
-    <h1 class="rec-title">قرآن السهرة</h1>
+    <h2 class="rec-title">قرآن السهرة</h2>
   </div>
   <p class="rec-sub">تسجيلات فقرة قرآن السهرة من إذاعة القرآن الكريم من القاهرة — من الأحدث للأقدم</p>
   <div class="rec-list" id="recList">
@@ -496,7 +511,7 @@
     <span class="page-info" id="pageInfo"></span>
     <button id="nextPage">التالي</button>
   </div>
-</main>
+</div>
 <audio id="recPlayer" preload="none"></audio>
 
 <main class="screen" id="homeScreen">
@@ -539,7 +554,21 @@
   <p class="copyright">© 2026 SIS، جميع الحقوق محفوظة</p>
 </main>
 
+<section class="seo-content" id="seoContent" aria-label="عن سماع وتسجيلات قرآن السهرة">
+  <h2>إذاعة القرآن الكريم من القاهرة — بثّ مباشر</h2>
+  <p>سَمَاعْ يبثّ إذاعة القرآن الكريم من القاهرة مباشرةً على مدار الساعة في متصفحك، ويعمل البث في الخلفية ومع قفل الشاشة. اضغط زر التشغيل للاستماع الآن.</p>
+  <h2>تسجيلات قرآن السهرة</h2>
+  <p>تسجيلات فقرة «قرآن السهرة» اليومية للاستماع في أي وقت، من الأحدث إلى الأقدم، ولكل تسجيل صفحة خاصة بالقارئ والمقروء والتاريخ والمدة:</p>
+  <ul>
+    <li><a href="recordings/quran-evening-2026-12-31.html">الشيخ محمود خليل الحصري — من سورة إبراهيم (31 ديسمبر 2026)</a></li>
+    <li><a href="recordings/quran-evening-2026-12-29.html">الشيخ عبد الباسط عبد الصمد — ما تيسّر من سورتي هود والانفطار (29 ديسمبر 2026)</a></li>
+    <li><a href="recordings/">كل تسجيلات قرآن السهرة</a></li>
+  </ul>
+</section>
+
 <div class="bottom-row">
+  <a class="contact" href="recordings/">تسجيلات قرآن السهرة</a>
+  <span class="sep" aria-hidden="true">&mdash;</span>
   <a class="contact" href="mailto:sis.support.eg@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%85%D8%A7%D8%B9">للتواصل والدعم</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
   <span class="visit-count">الزيارات: <span id="visitCount">…</span></span>
@@ -913,6 +942,8 @@
     mainMenu.classList.remove('open');
     recTab.classList.remove('open');
     homeScreen.style.display = 'none';
+    var seoEl = document.getElementById('seoContent');
+    if (seoEl) seoEl.style.display = 'none';
     recScreen.classList.add('show');
     renderRecs();
     var h = location.hash || '';
@@ -949,6 +980,8 @@
   function showHome() {
     recScreen.classList.remove('show');
     homeScreen.style.display = '';
+    var seoEl2 = document.getElementById('seoContent');
+    if (seoEl2) seoEl2.style.display = '';
     if (isRecLink()) history.pushState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
   }
