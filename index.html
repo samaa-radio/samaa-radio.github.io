@@ -462,11 +462,6 @@
     .bottom-row .visit-count { font-size: 11px; }
     .bottom-row .sep { font-size: 11px; }
   }
-  .seo-content { max-width:480px; margin:0 auto; padding:8px 32px 96px; }
-  .seo-content h2 { font-size:22px; font-weight:normal; color:#F2E9CE; margin:26px 0 8px; text-align:center; }
-  .seo-content p, .seo-content li { font-size:16px; line-height:1.9; color:#CDBF9C; text-align:center; }
-  .seo-content ul { list-style:none; margin-top:6px; }
-  .seo-content a { color:#D8B25A; }
 </style>
 </head>
 <body>
@@ -554,20 +549,8 @@
   <p class="copyright">© 2026 SIS، جميع الحقوق محفوظة</p>
 </main>
 
-<section class="seo-content" id="seoContent" aria-label="عن سماع وتسجيلات قرآن السهرة">
-  <h2>إذاعة القرآن الكريم من القاهرة — بثّ مباشر</h2>
-  <p>سَمَاعْ يبثّ إذاعة القرآن الكريم من القاهرة مباشرةً على مدار الساعة في متصفحك، ويعمل البث في الخلفية ومع قفل الشاشة. اضغط زر التشغيل للاستماع الآن.</p>
-  <h2>تسجيلات قرآن السهرة</h2>
-  <p>تسجيلات فقرة «قرآن السهرة» اليومية للاستماع في أي وقت، من الأحدث إلى الأقدم، ولكل تسجيل صفحة خاصة بالقارئ والمقروء والتاريخ والمدة:</p>
-  <ul>
-    <li><a href="recordings/quran-evening-2026-12-31.html">الشيخ محمود خليل الحصري — من سورة إبراهيم (31 ديسمبر 2026)</a></li>
-    <li><a href="recordings/quran-evening-2026-12-29.html">الشيخ عبد الباسط عبد الصمد — ما تيسّر من سورتي هود والانفطار (29 ديسمبر 2026)</a></li>
-    <li><a href="recordings/">كل تسجيلات قرآن السهرة</a></li>
-  </ul>
-</section>
-
 <div class="bottom-row">
-  <a class="contact" href="recordings/">تسجيلات قرآن السهرة</a>
+  <a class="contact" href="recordings/">تسجيلات</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
   <a class="contact" href="mailto:sis.support.eg@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%85%D8%A7%D8%B9">للتواصل والدعم</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
@@ -942,8 +925,6 @@
     mainMenu.classList.remove('open');
     recTab.classList.remove('open');
     homeScreen.style.display = 'none';
-    var seoEl = document.getElementById('seoContent');
-    if (seoEl) seoEl.style.display = 'none';
     recScreen.classList.add('show');
     renderRecs();
     var h = location.hash || '';
@@ -980,8 +961,6 @@
   function showHome() {
     recScreen.classList.remove('show');
     homeScreen.style.display = '';
-    var seoEl2 = document.getElementById('seoContent');
-    if (seoEl2) seoEl2.style.display = '';
     if (isRecLink()) history.pushState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
   }
