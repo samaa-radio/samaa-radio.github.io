@@ -419,10 +419,10 @@
 <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-haspopup="menu">⋮</button>
 <nav class="main-menu" id="mainMenu" aria-label="القائمة الرئيسية">
   <div class="has-sub" id="recTab">
-    <a class="menu-item" href="recordings/#choose">التسجيلات <span class="chev" aria-hidden="true">‹</span></a>
+    <a class="menu-item" id="recToggle" href="recordings/" aria-haspopup="menu">التسجيلات <span class="chev" aria-hidden="true">‹</span></a>
     <div class="submenu" role="menu">
-      <a class="menu-item" href="recordings/#quran-morning">قرآن الصباح</a>
-      <a class="menu-item" href="recordings/#quran-evening">قرآن السهرة</a>
+      <a class="menu-item" href="recordings/quran-morning.html">قرآن الصباح</a>
+      <a class="menu-item" href="recordings/quran-evening.html">قرآن السهرة</a>
     </div>
   </div>
 </nav>
@@ -469,7 +469,7 @@
 </main>
 
 <div class="bottom-row">
-  <a class="contact" href="recordings/#choose">تسجيلات</a>
+  <a class="contact" href="recordings/">تسجيلات</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
   <a class="contact" href="mailto:sis.support.eg@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%85%D8%A7%D8%B9">للتواصل والدعم</a>
   <span class="sep" aria-hidden="true">&mdash;</span>
@@ -601,8 +601,8 @@
 
 
   // ---- Menu ----
-  // التسجيلات: طريق واحد فقط — صفحة recordings/ المنفصلة القابلة للفهرسة،
-  // ومنها صفحة كل تسجيل. لا توجد قائمة تسجيلات داخل الصفحة بعد الآن.
+  // التسجيلات في قائمة النقاط الثلاث: الدوسة عليها تفتح الاختيارات في مكانها
+  // (قرآن الصباح / قرآن السهرة) من غير فتح صفحة التسجيلات، وكل قسم له صفحته المنفصلة.
   var menuBtn = document.getElementById('menuBtn');
   var mainMenu = document.getElementById('mainMenu');
   var recTab = document.getElementById('recTab');
@@ -617,6 +617,14 @@
       recTab.classList.remove('open');
     }
   });
+  var recToggle = document.getElementById('recToggle');
+  if (recToggle) {
+    recToggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      recTab.classList.toggle('open');
+    });
+  }
 
   // عدّاد زيارات الصفحة (Abacus): يُستخدم لاحقًا في عدّاد الزيارات
   var COUNT_NS = 'samaa-radio-github-io';
